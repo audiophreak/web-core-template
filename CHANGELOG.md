@@ -2,10 +2,30 @@
 
 Versions are git tags (`vMAJOR.MINOR.PATCH`). In 0.x, a minor bump may be breaking.
 
-## Unreleased
+## 0.7.2
 
-Repository documentation for public distribution. Nothing under `template/`, `copier.yml`, `features.yml`, `locks/`
-or `tools/` changes, so generated projects are byte-identical to 0.7.1.
+Generated documentation only. No question, default, dependency, lockfile or contract changes;
+devkit 0.8.x supports it unchanged and native-ios-template 0.1.x pairs with it.
+
+- Generated `AGENTS.md`: a new "Project workspace and artifacts" section (unconditional, every configuration) with
+  the project workspace rules: the managed layout (the repository as `<project>/repo/`, with `private/`, `state/`,
+  `artifacts/` and `cache/` beside it, created only when needed, never in Git) and the standalone (legacy) layout,
+  portable output locations (`PROJECT_ARTIFACTS_DIR`), log and upload-safety requirements, and the artifact
+  lifecycle. It names no generator CLI and no personal directory, so it applies to projects made with plain Copier.
+- Generated `AGENTS.md`, "Working agreement": the project rules supplement any global agent instructions; the
+  stricter rule applies and nothing in the file relaxes a broader control without its owner's explicit approval.
+- Generated `README.md`: a "Project workspace" section explaining both layouts; the "AI-assisted development"
+  sentence mentions the workspace rules. `CLAUDE.md` is unchanged (it imports `AGENTS.md`).
+- `tools/compare_release.py v0.7.1 --allow-change AGENTS.md --allow-change README.md` passes for the default and the
+  full native-client configuration: no other file changes. An upgrade from 0.7.1 merges the two documents.
+- `tests/test_auth_feature.py`: the v0.5.1 byte-identity gate now also allows the reviewed `AGENTS.md` and `README.md`
+  changes (`--allow-change`); every other file must still be identical, and the gate fails if either file stops
+  differing.
+- `AGENTS.md` (this repository): the rule that generated projects carry the workspace rules, and where this
+  repository's own test output goes. `tests/test_workspace_rules.py` covers every supported configuration.
+
+Also in this release, repository documentation for public distribution (nothing under `template/`, `copier.yml`,
+`features.yml`, `locks/` or `tools/` changes for that part):
 
 - Added `LICENSE` (MIT), `THIRD_PARTY_NOTICES.md` (create-next-app and shadcn/ui, both MIT), `SECURITY.md` and
   `CONTRIBUTING.md`.
