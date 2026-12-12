@@ -38,7 +38,16 @@ npm run dev   # start the dev server at http://localhost:3000
 
 ## AI-assisted development
 
-`AGENTS.md` contains the project-specific instructions for AI coding agents (working agreement, secure-coding rules, and the commands above). `CLAUDE.md` imports it. Keep it up to date when commands or conventions change.
+`AGENTS.md` contains the project-specific instructions for AI coding agents (working agreement, project workspace rules, secure-coding rules, and the commands above). `CLAUDE.md` imports it. Keep it up to date when commands or conventions change.
+
+## Project workspace
+
+This Git repository contains source, tests, documentation and version-controlled configuration templates only. It works in either layout:
+
+- **Managed:** the repository is `<project>/repo/`, and `<project>/` may also hold `private/` (private data and local configuration), `state/` (persistent operational state), `artifacts/` (logs, reports, CI evidence, release packages) and `cache/` (disposable files). Create each only when needed; only `repo/` is a Git repository.
+- **Standalone:** the repository is the project directory. Keep the same kinds of files out of Git, in locations you choose.
+
+Run every command in this README from the repository root. Back up private data and operational state yourself (they are not in Git); caches can always be regenerated.
 
 ## UI components (shadcn/ui)
 

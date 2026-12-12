@@ -12,6 +12,8 @@ a generated application; generated applications carry their own `AGENTS.md` from
 
 ## Working agreement
 
+- These rules supplement any global agent instructions (personal or organizational). Where both apply, follow the
+  stricter one; nothing here relaxes a broader control unless its owner explicitly approved that.
 - Plan first for anything beyond a trivial fix; wait for approval on breaking changes.
 - Keep changes small and focused. Do not add, upgrade or remove dependencies without approval;
   pin exact versions (`pyproject.toml`, `uv.lock`, and the npm pins and lockfile in `template/`)
@@ -37,6 +39,18 @@ a generated application; generated applications carry their own `AGENTS.md` from
   the checklist in `docs/features.md`. With every feature off, output must stay byte-identical to the
   previous release (apart from `.copier-answers.yml`); run `tools/compare_release.py <tag>`.
 - New dependencies must be exact-pinned, at least two weeks old, and must not add install scripts.
+- Every generated project carries the project workspace rules in its `AGENTS.md` ("Project workspace and
+  artifacts") and README ("Project workspace"), unconditionally, so they apply when the project is created
+  directly with Copier. They must hold in both layouts (the repository as `<project>/repo/` or standing alone),
+  must not mention any CLI that generates projects, and must not name a personal directory. A test enforces this.
+  The authoritative standard is maintained in the developer-platform repository (`docs/workspace-standard.md`).
+
+## This repository's own output
+
+- Test runs use fresh temporary directories (pytest's `tmp_path`); nothing is written outside the checkout or the
+  system temporary directory, and `uv run pytest` leaves the working tree clean.
+- Logs, reports and release evidence from maintainer work belong in the maintainer's own project workspace or the
+  CI provider's artifacts, never committed here.
 
 ## Destructive commands
 

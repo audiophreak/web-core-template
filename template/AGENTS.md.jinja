@@ -22,6 +22,7 @@ The application's requirements are not defined yet. Do not introduce architectur
 
 ## Working agreement
 
+- These rules supplement any global agent instructions (personal or organizational). Where both apply, follow the stricter one; nothing here relaxes a broader control unless its owner explicitly approved that.
 - Plan first. For anything beyond a trivial fix, propose the approach and wait for approval.
 - Keep changes small and focused on one concern; no drive-by refactors or reformatting.
 - Do not add, upgrade, or remove dependencies without approval. Pin exact versions.
@@ -30,6 +31,30 @@ The application's requirements are not defined yet. Do not introduce architectur
 - Work is not done until `npm run check` exits 0. Report actual results, including failures.
 - Add or update tests alongside behavior changes.
 - Update `README.md` or this file when commands, setup, or conventions change.
+
+## Project workspace and artifacts
+
+This repository holds source, tests, documentation and version-controlled configuration templates. Everything
+else the project produces or depends on is kept out of Git, in a known place:
+
+- **Managed layout:** the repository is the `repo/` directory of a project workspace. Its parent may hold
+  `private/` (private source data, non-versioned configuration), `state/` (persistent operational state such
+  as release manifests), `artifacts/` (logs, reports, CI evidence, release packages, diagnostics and AI-generated
+  output) and `cache/` (regenerable, disposable files). Each is created only when the project needs it, and
+  only `repo/` is a Git repository: never commit a sibling or run `git init` in one.
+- **Legacy layout:** the repository stands alone. Keep the same categories out of Git in a location the
+  project's maintainers have chosen, and ask before creating one; never default to a home directory, a
+  download or transfer folder, or another project.
+- Ask before creating any directory outside this repository. Never move or reorganize existing project data.
+- Tool-managed storage stays where its tool puts it (the npm cache, Docker, editor and AI tool settings), and
+  ignored build output inside the repository (`node_modules/`, `.next/`, `coverage/`) stays where it is.
+- Scripts take output locations from arguments or environment variables (for example
+  `PROJECT_ARTIFACTS_DIR`), never from a hardcoded personal path. A script that saves logs keeps timestamped
+  stdout and stderr, preserves the true exit status and prints the paths it saved. Reports meant to be shared
+  contain no secrets, personal data or private paths.
+- Lifecycle: private data and operational state are preserved and backed up, never deleted automatically;
+  release evidence is kept as the release policy requires; routine logs and reports may be removed after
+  review; caches are disposable. Every cleanup is explicitly scoped and reviewable; no unattended deletion.
 
 ## Secure coding
 

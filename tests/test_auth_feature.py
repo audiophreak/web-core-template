@@ -352,11 +352,15 @@ def _published(tag: str) -> bool:
 )
 def test_with_auth_off_every_configuration_is_byte_identical_to_the_published_release(answers: tuple[str, ...]) -> None:
     """The release gate for "additive": rendered against the real v0.5.1 tag, nothing but `.copier-answers.yml` differs
-    (and, for the Supabase provider, the two new `.gitignore` lines for the CLI's local state)."""
+    (and, for the Supabase provider, the two new `.gitignore` lines for the CLI's local state; since 0.7.2 the reviewed
+    workspace sections in `AGENTS.md` and `README.md`)."""
     if not _published("v0.5.1"):
         pytest.skip("the published tag v0.5.1 is not in this checkout (shallow clone)")
     arguments = [sys.executable, str(TEMPLATE_ROOT / "tools/compare_release.py"), "v0.5.1", *[part for answer in answers for part in ("--set", answer)]]
     if "database=supabase" in answers:
-        arguments += ["--allow-change", ".gitignore"]  # the one deliberate change: it now ignores the Supabase CLI's local state (see the changelog)
+        arguments += ["--allow-change", ".gitignore"]  # deliberate: it now ignores the Supabase CLI's local state (see the changelog)
+    # Deliberate since 0.7.2: every configuration gained the "Project workspace" sections (see the changelog and
+    # tests/test_workspace_rules.py). The tool still fails on any other file, and if either file stops differing.
+    arguments += ["--allow-change", "AGENTS.md", "--allow-change", "README.md"]
     result = subprocess.run(arguments, capture_output=True, text=True, cwd=TEMPLATE_ROOT, check=False)
     assert result.returncode == 0 and "identical to v0.5.1" in result.stdout, result.stdout + result.stderr
